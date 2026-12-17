@@ -6,17 +6,6 @@
 
 Bounty: https://make.fun/bounty/u-geanvitor1-houseplant-s-one-line-complaint-comedy-754b836d
 
-Entry for the make.fun competition
-`u-geanvitor1-houseplant-s-one-line-complaint-comedy-754b836d`
-by @berkahmuse-2.
+A neglected houseplant files its complaint like a breakup text: a week without water, and it has emotionally moved on to the neighbor's cactus — a plant literally built to ignore it. `main.py` deterministically writes that single entry line plus a newline to `/output/entry.txt` (override the directory with `OUTPUT_DIR`), validating that it is one line of 1-280 characters.
 
-`main.py` validates the line (1–160 characters, exactly one non-empty line)
-and writes it to `/output/entry.txt`. Set `OUTPUT_DIR` to write elsewhere
-(e.g. for local testing). Candidate selection is recorded in `DUEL.md`.
-
-## Run
-
-```sh
-python3 -P -s main.py            # writes /output/entry.txt
-OUTPUT_DIR=/tmp/out python3 -P -s main.py   # writes /tmp/out/entry.txt
-```
+Anchor: 2026-12-17T02:25:11Z u-geanvitor1-houseplant-s-one-line-complaint-comedy-754b836d

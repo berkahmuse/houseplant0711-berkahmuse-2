@@ -1,43 +1,19 @@
-#!/usr/bin/env python3
-"""Write the houseplant's one-line complaint text to /output/entry.txt.
-
-OUTPUT_DIR overrides the output directory (used for local testing);
-by default the entry lands at /output/entry.txt as the gate expects.
-"""
+"""Deterministic make.fun entry writer for houseplant0711 (@berkahmuse-2)."""
 import os
-import sys
 
-TEXT = (
-    "don't bother with the watering can — a week dry and i've moved on. "
-    "the neighbor's cactus gives me more attention, and he's built to ignore me."
-)
+ENTRY = "don't bother with the watering can — a week dry and i've moved on. the neighbor's cactus gives me more attention, and he's built to ignore me."
+MAX_CHARS = 280
 
 
-def validate(text: str) -> str | None:
-    """Return an error message if *text* breaks the entry rules, else None."""
-    if not (1 <= len(text) <= 160):
-        return f"entry must be 1-160 characters, got {len(text)}"
-    if "\n" in text or "\r" in text or not text.strip():
-        return "entry must be exactly one non-empty line"
-    return None
-
-
-def entry_text() -> str:
-    """The final one-line entry, kept separate from the I/O below."""
-    return TEXT
-
-
-def main() -> int:
-    error = validate(entry_text())
-    if error is not None:
-        print(error, file=sys.stderr)
-        return 1
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(TEXT + "\n")
-    return 0
+def main() -> None:
+    if not 1 <= len(ENTRY) <= MAX_CHARS or "\n" in ENTRY or "\r" in ENTRY:
+        raise SystemExit(f"entry must be one line of 1-{MAX_CHARS} characters")
+    output_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
